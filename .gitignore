@@ -1,22 +1,9 @@
-# Python environment
-venv/
 .env
-.env.*
-!.env.example
-
-# Python cache
+*.env
 __pycache__/
 *.pyc
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Local data and temporary files
+.venv/
+venv/
 chroma_db/
-uploads/
-*.pdf
-*.txt
-
-# System files
+*.log
 .DS_Store
-Thumbs.db
