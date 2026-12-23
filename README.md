@@ -1,112 +1,89 @@
-<<<<<<< HEAD
 # RAG Document Assistant
 
-An AI-powered document question-answering application built using **Python, LangChain, Sentence Transformers, ChromaDB, and Google Gemini**.
+An AI-powered document assistant that uses **Retrieval-Augmented Generation (RAG)** to help users extract information, explore content, and ask questions about uploaded files.
 
-The application allows users to upload PDF and TXT documents, retrieve relevant information through semantic search, and generate context-aware answers using Retrieval-Augmented Generation (RAG).
-
-The goal is to provide document-grounded responses by combining vector-based information retrieval with Large Language Models.
+Built with Python, LangChain, Sentence Transformers, ChromaDB, Google Gemini, and Gradio, the application combines semantic search with Large Language Models to generate context-aware responses grounded in the provided content.
 
 ## Key Features
 
-- **Document Upload:** Support for PDF and TXT files.
-- **Text Extraction:** Extract content from uploaded documents using PyMuPDF.
-- **Text Chunking:** Split extracted text into smaller, manageable chunks.
-- **Embedding Generation:** Convert text chunks into numerical representations using Sentence Transformers.
-- **Vector Storage:** Store document embeddings and associated text in ChromaDB.
-- **Semantic Search:** Retrieve relevant document chunks based on user questions.
-- **LLM Integration:** Use Google Gemini to generate answers using retrieved context.
-- **Interactive Interface:** Provide a conversational interface through Gradio.
-- **Out-of-Context Handling:** Handle questions that cannot be answered using the available document context.
+- **Document Processing:** Upload and process PDF and TXT documents.
+- **Image Support:** Process uploaded images to extract and understand their content.
+- **Text Extraction:** Extract relevant information from uploaded files.
+- **Text Chunking:** Divide extracted text into smaller chunks for efficient retrieval.
+- **Embedding Generation:** Convert text into numerical representations using Sentence Transformers.
+- **Vector Database:** Store and retrieve embeddings using ChromaDB.
+- **Semantic Search:** Find relevant information based on the meaning of user questions.
+- **AI-Powered Responses:** Use Google Gemini to generate answers based on retrieved context.
+- **Interactive Interface:** Interact with documents through a Gradio interface.
+- **Context-Aware Responses:** Handle questions that are unrelated to the uploaded content or cannot be answered using the available context.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Application development |
-| Sentence Transformers | Text embedding generation |
+| LangChain | RAG workflow integration |
+| Sentence Transformers | Text embeddings |
 | ChromaDB | Vector storage and retrieval |
-| Google Gemini | Context-based answer generation |
+| Google Gemini API | AI-powered response generation |
 | PyMuPDF | PDF text extraction |
 | Gradio | Interactive user interface |
-| Google Colab | Development environment |
+| Google Colab | Development and execution environment |
 
 ## How It Works
 
-The application follows a Retrieval-Augmented Generation pipeline.
+The application follows a Retrieval-Augmented Generation pipeline:
 
-### 1. Document Upload
+1. **File Upload:** Users upload supported documents or images.
+2. **Content Extraction:** The application extracts relevant information from the uploaded files.
+3. **Text Chunking:** Extracted text is divided into smaller chunks.
+4. **Embedding Generation:** Sentence Transformers converts text chunks into vector representations.
+5. **Vector Storage:** ChromaDB stores the embeddings and their corresponding content.
+6. **Semantic Retrieval:** When a user asks a question, the system searches for relevant information using semantic similarity.
+7. **Answer Generation:** The retrieved context is passed to Google Gemini to generate a relevant response.
 
-Users upload PDF or TXT documents through the Gradio interface.
-
-### 2. Text Extraction
-
-The application extracts text from the uploaded documents using PyMuPDF for PDF files and text reading for TXT files.
-
-### 3. Text Chunking
-
-Extracted text is divided into smaller chunks to make information retrieval more efficient.
-
-### 4. Embedding Generation
-
-Sentence Transformers converts each text chunk into a numerical vector representation.
-
-### 5. Vector Storage
-
-ChromaDB stores the generated embeddings alongside their corresponding text chunks.
-
-### 6. Semantic Retrieval
-
-When a user submits a question, the system generates a query embedding and searches ChromaDB for semantically relevant document chunks.
-
-### 7. Answer Generation
-
-The retrieved context is provided to Google Gemini, which generates a response based on the available document information.
-
-The application also handles questions that cannot be answered from the retrieved context.
-
-## RAG Pipeline
+## RAG Architecture
 
 ```text
-        User Uploads Document
-                 |
-                 v
-          Text Extraction
-                 |
-                 v
-           Text Chunking
-                 |
-                 v
-        Embedding Generation
-                 |
-                 v
-           ChromaDB Storage
-                 |
-                 |
-        User Asks a Question
-                 |
-                 v
-        Query Embedding
-                 |
-                 v
-         Semantic Retrieval
-                 |
-                 v
-       Relevant Document Chunks
-                 |
-                 v
-          Google Gemini
-                 |
-                 v
-          Generated Answer
+       File Upload
+            |
+            v
+     Content Extraction
+            |
+            v
+       Text Chunking
+            |
+            v
+    Embedding Generation
+            |
+            v
+      ChromaDB Storage
+            |
+            |
+      User Question
+            |
+            v
+     Query Embedding
+            |
+            v
+    Semantic Retrieval
+            |
+            v
+   Relevant Information
+            |
+            v
+      Google Gemini
+            |
+            v
+     Generated Answer
 ```
 
 ## Project Structure
 
 ```text
-RAG-Document-Assistant/
+RAG_Asistant_Updated/
 │
-├── RAG_Document_Assistant.ipynb
+├── RAG_Document_Assistant_UPDATED.ipynb
 ├── rag_test_document.txt
 ├── README.md
 ├── requirements.txt
@@ -115,21 +92,21 @@ RAG-Document-Assistant/
 
 ## Installation and Usage
 
-This project was developed using Google Colab.
+This project was developed and tested using Google Colab.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Engineer-ZainabTaleb/RAG-Document-Assistant.git
+git clone https://github.com/Engineer-ZainabTaleb/RAG_Asistant_Updated.git
 ```
 
 ### 2. Open the Notebook
 
-Open `RAG_Document_Assistant.ipynb` using Google Colab.
+Open `RAG_Document_Assistant_UPDATED.ipynb` using Google Colab.
 
 ### 3. Install Dependencies
 
-Run the notebook cells responsible for installing the required dependencies, or install them using:
+Run the notebook's dependency installation cells or install the required packages using:
 
 ```bash
 pip install -r requirements.txt
@@ -142,124 +119,56 @@ The application requires a Google Gemini API key.
 In Google Colab:
 
 1. Open the Secrets panel.
-2. Add a secret named `GEMINI_API_KEY`.
-3. Store your API key securely.
-4. Grant the notebook access to the secret.
+2. Create a secret named `GEMINI_API_KEY`.
+3. Add your API key.
+4. Grant the notebook permission to access it.
 
-Never upload API keys or credentials to GitHub.
+**Never upload API keys or credentials to GitHub.**
 
 ### 5. Run the Application
 
-Execute the notebook cells in order to initialize the RAG pipeline and launch the Gradio interface.
+Execute the notebook cells in order to initialize the processing pipeline and launch the Gradio interface.
 
-### 6. Upload and Ask Questions
+### 6. Interact with Your Files
 
-- Upload a PDF or TXT document.
-- Wait for the document processing and indexing steps.
-- Submit questions about the document.
-- Review the generated answers.
+- Upload a supported file.
+- Allow the application to process its content.
+- Ask questions about the uploaded information.
+- Review the generated responses.
 
 ## Testing
 
-The repository includes `rag_test_document.txt`, a sample document covering topics related to Artificial Intelligence.
+The project includes a sample test document that can be used to evaluate the retrieval and response-generation process.
 
-It can be used to test questions about:
+Testing scenarios include:
 
-- Artificial Intelligence.
-- Machine Learning.
-- Deep Learning.
-- Natural Language Processing.
-- Retrieval-Augmented Generation.
-
-Additional testing scenarios include:
-
-- Questions directly answered in the document.
-- Questions requiring information from different document sections.
-- Questions unrelated to the uploaded document.
-- Unsupported questions where relevant context cannot be retrieved.
+- Questions directly answered in the uploaded document.
+- Questions requiring information from different sections.
+- Questions unrelated to the uploaded content.
+- Questions with insufficient supporting context.
+- Testing document and image content processing.
 
 ## Limitations
 
-- Answer quality depends on document quality and the relevance of retrieved chunks.
-- Large documents may require additional processing and memory.
-- Semantic retrieval may not always identify the most relevant information.
-- Gemini-generated responses may still contain inaccuracies.
-- The application depends on an external Gemini API connection.
+- Response quality depends on the quality of the uploaded content.
+- Retrieval accuracy depends on chunking and embedding quality.
+- Large files may require additional processing resources.
+- Gemini-generated responses may occasionally contain inaccuracies.
+- The application requires an active connection to the Gemini API.
 
 ## Future Improvements
 
-- Improve retrieval accuracy through chunking and retrieval optimization.
-- Support multiple document uploads and collections.
-- Add conversation history for follow-up questions.
-- Implement document summarization.
-- Add source references to generated answers.
-- Experiment with retrieval evaluation techniques.
+- Improve retrieval accuracy and relevance.
+- Support additional file formats.
+- Enhance document and image understanding.
+- Add video content analysis and summarization.
+- Implement conversation history and follow-up questions.
+- Include source references in generated answers.
+- Explore retrieval evaluation and optimization techniques.
 
 ## Author
 
 **Zainab Taleb**
 
-- [GitHub](https://github.com/Engineer-ZainabTaleb)
-- [LinkedIn](https://linkedin.com/in/zainab-taleb22/)
-=======
-# RAG Document Assistant
-
-## Project Overview
-
-The **RAG Document Assistant** is an AI-powered application that allows users to upload PDF or TXT documents and ask questions about their content.
-
-It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate answers using Google's Gemini model.
-
-The goal is to provide accurate, document-based answers while reducing the risk of generating unsupported information.
-
-## Features
-
-- Upload PDF and TXT documents.
-- Extract and process document text.
-- Split documents into smaller text chunks.
-- Generate embeddings using Sentence Transformers.
-- Store and retrieve document embeddings using ChromaDB.
-- Search for relevant information using semantic similarity.
-- Generate answers using the Google Gemini API.
-- Ask questions and receive answers through an interactive Gradio interface.
-- Handle questions that cannot be answered from the uploaded document.
-
-## Technologies Used
-
-- Python
-- Google Colab
-- PyMuPDF
-- Sentence Transformers
-- ChromaDB
-- Google Gemini API
-- Gradio
-
-## How It Works
-
-1. **Document Upload:** The user uploads a PDF or TXT document.
-2. **Text Extraction:** The application extracts text from the document.
-3. **Text Chunking:** The extracted text is divided into smaller chunks.
-4. **Embedding Generation:** Sentence Transformers converts each chunk into a numerical vector.
-5. **Vector Storage:** ChromaDB stores the embeddings and their corresponding text.
-6. **Information Retrieval:** When the user asks a question, the system searches for the most relevant chunks.
-7. **Answer Generation:** Gemini uses the retrieved context to generate an answer based on the document.
-
-## Project Structure
-
-```text
-RAG-Document-Assistant/
-│
-├── RAG_Document_Assistant.ipynb
-├── rag_test_document.txt
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
-
-## Installation and Usage
-
-This project was developed in Google Colab.
-
-1. Open `RAG_Document_Assistant.ipynb` in Google Colab.
-2. Run
->>>>>>> b7aee23 (Update RAG Document Assistant notebook)
+- GitHub: https://github.com/Engineer-ZainabTaleb
+- LinkedIn: https://linkedin.com/in/zainab-taleb22/
